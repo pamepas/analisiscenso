@@ -25,25 +25,87 @@
         <span class="hero-source">Fuente: <a href="https://censo.gob.ar/index.php/datos_definitivos/" target="_blank" rel="noopener">censo.gob.ar</a></span>
       </div>
     </div>
-    <div class="hero-mark" aria-hidden="true">
-      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+    <div class="hero-mark" aria-label="Mapa de Argentina con Catamarca resaltada">
+      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de Argentina con Catamarca resaltada">
         <defs>
-          <radialGradient id="sol" cx="40%" cy="35%" r="70%">
-            <stop offset="0%" stop-color="#F6C76E"/>
-            <stop offset="100%" stop-color="#D97A2B"/>
+          <radialGradient id="fondoMapa" cx="38%" cy="32%" r="75%">
+            <stop offset="0%" stop-color="#FBF3E8"/>
+            <stop offset="100%" stop-color="#F1E6D8"/>
           </radialGradient>
+          <linearGradient id="argFill" x1="0" x2="0.2" y1="0" y2="1">
+            <stop offset="0%" stop-color="#EDDCC8"/>
+            <stop offset="100%" stop-color="#DFC8AA"/>
+          </linearGradient>
+          <linearGradient id="cataFill" x1="0" x2="0.3" y1="0" y2="1">
+            <stop offset="0%" stop-color="#D97A5A"/>
+            <stop offset="100%" stop-color="#B85C2C"/>
+          </linearGradient>
+          <filter id="relieve" x="-8%" y="-5%" width="120%" height="118%">
+            <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.2" flood-color="#8A6A52" flood-opacity="0.28"/>
+          </filter>
+          <filter id="relieveCat" x="-10%" y="-10%" width="130%" height="135%">
+            <feDropShadow dx="0.8" dy="1.5" stdDeviation="1.5" flood-color="#8F4320" flood-opacity="0.35"/>
+          </filter>
         </defs>
-        <circle cx="180" cy="180" r="150" fill="none" stroke="#D97A2B" stroke-width="1" opacity="0.35"/>
-        <circle cx="180" cy="180" r="118" fill="none" stroke="#D97A2B" stroke-width="1" opacity="0.25"/>
-        <circle cx="180" cy="180" r="86" fill="url(#sol)" opacity="0.9"/>
-        <g stroke="#F2E6D0" stroke-width="2" opacity="0.7">
-          <line x1="180" y1="20" x2="180" y2="55"/><line x1="180" y1="305" x2="180" y2="340"/>
-          <line x1="20" y1="180" x2="55" y2="180"/><line x1="305" y1="180" x2="340" y2="180"/>
-          <line x1="67" y1="67" x2="92" y2="92"/><line x1="268" y1="268" x2="293" y2="293"/>
-          <line x1="293" y1="67" x2="268" y2="92"/><line x1="92" y1="268" x2="67" y2="293"/>
+
+        <!-- círculos de relieve -->
+        <circle cx="180" cy="180" r="162" fill="url(#fondoMapa)" stroke="#E6D8C8" stroke-width="1.5"/>
+        <circle cx="180" cy="180" r="150" fill="none" stroke="#D97A2B" stroke-width="1" opacity="0.25"/>
+        <circle cx="180" cy="180" r="136" fill="none" stroke="#D97A2B" stroke-width="1" opacity="0.18"/>
+        <circle cx="180" cy="180" r="122" fill="none" stroke="#D97A2B" stroke-width="1" opacity="0.12"/>
+
+        <!-- silueta Argentina (simplificada, reconocible) -->
+        <g filter="url(#relieve)">
+          <!-- continente -->
+          <path d="
+            M 170 48
+            L 186 44 L 204 43 L 220 46 L 232 54 L 240 64
+            L 238 78 L 242 90 L 250 100 L 257 112
+            L 252 122 L 245 130 L 243 142
+            L 248 154 L 258 168 L 266 184 L 270 200
+            L 268 218 L 260 234 L 250 248 L 240 262
+            L 230 276 L 220 290 L 210 302 L 200 314
+            L 189 324 L 180 330
+            L 174 324 L 170 312 L 167 296 L 164 280
+            L 161 264 L 159 248 L 157 232 L 155 216
+            L 153 200 L 151 184 L 149 168 L 149 152
+            L 151 136 L 149 120 L 147 104 L 150 90
+            L 156 76 L 163 62 Z
+            M 246 116 L 256 120 L 260 130 L 254 134 L 246 128 Z"
+            fill="url(#argFill)" stroke="#C9A97E" stroke-width="1.5" stroke-linejoin="round" fill-rule="evenodd"/>
+          <!-- Tierra del Fuego -->
+          <path d="M 176 334 L 194 330 L 212 332 L 222 338 L 218 348 L 202 352 L 184 348 L 174 342 Z"
+            fill="url(#argFill)" stroke="#C9A97E" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- Islas Malvinas -->
+          <path d="M 244 322 L 258 318 L 272 322 L 270 330 L 256 334 L 244 330 Z"
+            fill="#E8DACA" stroke="#CDBA9A" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M 276 328 L 284 326 L 290 330 L 284 334 L 276 332 Z"
+            fill="#E8DACA" stroke="#CDBA9A" stroke-width="0.8" stroke-linejoin="round"/>
+
+          <!-- brillo interno (relieve) -->
+          <path d="M 176 58 L 190 52 L 206 50 L 220 54 L 230 62 L 236 74 L 233 88 L 238 100 L 245 110 L 241 124 L 238 138 L 243 152 L 251 166 L 259 182 L 262 200 L 260 218 L 252 234 L 242 248 L 232 262 L 222 276 L 212 290 L 202 302 L 192 314 L 182 322"
+            fill="none" stroke="#FBF5ED" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
         </g>
-        <path d="M120 210 L150 150 L180 185 L210 135 L240 210 Z" fill="none" stroke="#3E2A1A" stroke-width="3" stroke-linejoin="round"/>
-        <line x1="110" y1="215" x2="250" y2="215" stroke="#3E2A1A" stroke-width="2"/>
+
+        <!-- CATAMARCA resaltada -->
+        <g filter="url(#relieveCat)">
+          <path d="
+            M 169 120
+            L 181 114 L 195 116 L 205 124
+            L 209 138 L 213 150 L 209 164
+            L 205 176 L 193 184 L 179 186
+            L 167 178 L 161 164 L 163 150
+            L 159 136 L 163 124 Z"
+            fill="url(#cataFill)" stroke="#A84A28" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M 172 126 L 182 120 L 194 122 L 202 130 L 205 142 L 208 154 L 204 166 L 199 176 L 189 180 L 177 180 L 169 172 L 166 158 L 168 146 L 165 134 Z"
+            fill="none" stroke="#F3D6C8" stroke-width="1" opacity="0.9"/>
+        </g>
+
+        <!-- punto de referencia -->
+        <circle cx="185" cy="152" r="3.2" fill="#F6C76E" stroke="#FFF8EE" stroke-width="1"/>
+
+        <!-- etiqueta -->
+        <text x="180" y="24" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#8A7664" letter-spacing="2">ARGENTINA</text>
       </svg>
     </div>
   </header>
